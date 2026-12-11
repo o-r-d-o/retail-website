@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- The <head> holds information ABOUT the page: title, fonts, stylesheet. Nothing here shows on screen. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixie electronic shelf labels</title>
+  <meta name="claude:search" content="A product website for Pixie, a fictional electronic shelf label (ESL) that clips onto store shelf rails and is controlled from a web dashboard. Visitors tilt a 3D label in the hero, see what it is, preview it in different sizes and colours, explore a front and back breakdown of its parts, try a demo that sends a new price to labels on a rail, and browse a gallery of store photos with Pixie labels on the shelves. Clean white page with retail blue, yellow, red and green accents, built with plain HTML, CSS and JavaScript.">
+  <meta name="description" content="Pixie is an electronic shelf label that clips onto your shelf rails and updates its price from a website in seconds.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ============ 1. HEADER / NAVIGATION ============ -->
+  <header class="nav">
+    <div class="nav-in">
+      <a class="logo" href="#top" aria-label="Pixie home">
+        <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="19" rx="4" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="6" y="6" width="11" height="4" fill="#fff"/><rect x="18" y="12" width="8" height="5" rx="1" fill="var(--yellow)"/></svg>
+        Pixie
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+      <nav id="menu" class="menu">
+        <a href="#product">Product</a>
+        <a href="#look">How it looks</a>
+        <a href="#breakdown">Breakdown</a>
+        <a href="#how">How it works</a>
+        <a href="#gallery">In stores</a>
+        <a href="#specs">Specs</a>
+        <a href="#contact" class="nav-cta">Book a demo <span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h9M7.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ 2. HERO ============ -->
+    <section class="hero band" id="hero">
+      <div class="hero-text">
+        <h1>Meet Pixie, the shelf label that changes its own price.</h1>
+        <p class="lead">Pixie is an electronic shelf label. It clips onto the rails of your store shelves, and every price on it is changed from one website, in every store at once.</p>
+        <div class="hero-cta">
+          <a href="#look" class="btn">See every size</a>
+          <a href="#how" class="btn btn-ghost">Try the demo</a>
+        </div>
+      </div>
+
+      <!-- The picture: one big Pixie label that tilts in 3D as you move your mouse.
+           The .edge layers sit behind it to give the case real thickness,
+           and .glare is a soft light that follows your pointer. -->
+      <div class="stage3d" id="stage3d">
+        <div class="esl hero-esl" id="heroCard" tabindex="0" role="button">
+          <i class="edge" style="--z:-3px"></i><i class="edge" style="--z:-6px"></i><i class="edge" style="--z:-9px"></i><i class="edge" style="--z:-12px"></i><i class="edge" style="--z:-15px"></i>
+          <div class="scr"><b class="nm"></b><span class="sb"></span><span class="pr"><small>$</small><span class="w"></span><sup class="c"></sup></span><span class="un"></span><span class="pm"></span><i class="bc"></i></div>
+          <i class="glare"></i>
+          <i class="led"></i>
+        </div>
+        <div class="floor"></div>
+      </div>
+      <p class="hint">Move your pointer, or drag on a phone, to tilt the label. Click or tap it to switch between the regular and promotion price.</p>
+    </section>
+
+    <!-- ============ 2b. LIVE LABEL WALL ============ -->
+    <section id="wall" class="band wall-band">
+      <div class="wrap">
+        <div class="wall-head">
+          <div>
+            <h2>One click. Every shelf.</h2>
+            <p class="sub">Pick a campaign and send it. Every Pixie label in the aisle redraws in seconds, one after another, and flashes its LED to confirm. Hover over any label to refresh it on its own.</p>
+          </div>
+          <div class="campaign">
+            <div class="camp-top"><b id="wallCount">Aisle 7</b><span class="state" id="wallState">Regular prices</span></div>
+            <div class="seg" id="campSeg">
+              <button type="button" data-c="sale" aria-pressed="true">Weekend sale</button>
+              <button type="button" data-c="member" aria-pressed="false">Member price</button>
+              <button type="button" data-c="regular" aria-pressed="false">Regular</button>
+            </div>
+            <button type="button" class="btn" id="wallBtn">Send to shelf</button>
+            <div class="meter" aria-hidden="true"><i id="wallBar"></i></div>
+            <p class="wall-stat" id="wallStat" role="status">Choose a campaign, then send it.</p>
+          </div>
+        </div>
+        <div class="wall-card"><div class="wall" id="wallBox" aria-label="Aisle shelves with rows of Pixie electronic labels"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 3. WHAT PIXIE IS ============ -->
+    <section id="product" class="band band-blue">
+      <div class="wrap">
+        <h2>What Pixie is</h2>
+        <p class="sub">A small screen that replaces the paper price tag. It looks like paper, it stays on the shelf for years, and you never have to print or swap it by hand again.</p>
+        <div class="trio">
+          <article>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="40" height="24" rx="4"/><path d="M10 20h14M10 28h8"/><path d="M32 30h6" stroke="var(--yellow)"/></svg>
+            <h3>A digital price label</h3>
+            <p>An e-paper screen shows the product, price, unit price and any promotion. It's sharp in bright light and readable from any angle, just like printed paper.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 30h44M2 38h44"/><rect x="12" y="14" width="24" height="18" rx="3"/><path d="M18 32v4M30 32v4"/></svg>
+            <h3>Clips onto your shelf rail</h3>
+            <p>Pixie snaps onto the standard price rail on the front edge of your shelves. No wires and no tools. Staff can fit a whole aisle in minutes.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="6" width="40" height="28" rx="3"/><path d="M4 13h40M16 42h16M24 34v8"/><circle cx="9" cy="9.5" r=".5"/></svg>
+            <h3>Run from a website</h3>
+            <p>Change one price or ten thousand from the Pixie dashboard in your browser. Updates reach the shelf over a secure in-store radio connection.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. HOW IT LOOKS (live preview) ============ -->
+    <section id="look" class="band">
+      <div class="wrap">
+        <h2>How it looks</h2>
+        <p class="sub">Pick a size and colour, then turn the label around to see the back: the rail clips, battery door and radio.</p>
+        <div class="look">
+          <div class="stage">
+            <div class="viewer" id="viewer" role="img" aria-label="3D model of the Pixie label. Drag it to turn it around.">
+              <div class="flip" id="flip"></div>
+              <div class="v-floor"></div>
+            </div>
+            <div class="seg view-btns" id="viewBtns">
+              <button type="button" data-view="front" aria-pressed="true">Front</button>
+              <button type="button" data-view="back" aria-pressed="false">Back</button>
+              <button type="button" data-view="spin" aria-pressed="false">Spin</button>
+            </div>
+            <p class="stage-cap" id="lookCap"></p>
+            <p class="drag-hint">Drag the label to turn it around.</p>
+          </div>
+          <div class="controls">
+            <fieldset><legend>Size</legend><div class="seg" id="sizeSeg"></div></fieldset>
+            <fieldset><legend>Screen colours</legend><div class="seg" id="inkSeg"></div></fieldset>
+            <fieldset><legend>Show</legend><div class="seg" id="modeSeg"></div></fieldset>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. BREAKDOWN ============ -->
+    <section id="breakdown" class="band band-soft">
+      <div class="wrap">
+        <h2>Pixie, piece by piece</h2>
+        <p class="sub">Everything a paper label can't do is packed into a case about the thickness of a pencil. Tap a number to see what that part does.</p>
+        <div class="bd" id="bd">
+          <div class="views">
+            <figure class="diag" id="front"><figcaption>Front</figcaption></figure>
+            <figure class="diag">
+              <div class="back"></div>
+              <figcaption>Back</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. HOW IT WORKS + DEMO ============ -->
+    <section id="how" class="band">
+      <div class="wrap">
+        <h2>How a new price reaches the shelf</h2>
+        <ol class="steps">
+          <li><h3>Change it online</h3></li>
+          <li><h3>The store receives it</h3></li>
+          <li><h3>The label redraws</h3></li>
+        </ol>
+
+        <div class="demo">
+          <form class="dash" id="dash" novalidate>
+            <div class="dash-top"><b>Pixie dashboard</b><span>Store 014 · Aisle 7 · Label A7-03</span></div>
+            <label for="dName">Product name</label>
+            <input id="dName" maxlength="28" value="Organic oat milk">
+            <div class="two">
+              <div><label for="dPrice">Price ($)</label><input id="dPrice" inputmode="decimal" value="2.49"></div>
+              <div><label for="dUnit">Size / unit</label><input id="dUnit" maxlength="20" value="1 L carton"></div>
+            </div>
+            <label for="dPromo">Promotion text (optional)</label>
+            <input id="dPromo" maxlength="14" placeholder="e.g. 2 for $4">
+            <label class="check"><input type="checkbox" id="dLed" checked> Flash the LED so staff can find it</label>
+            <button class="btn" type="submit">Send to shelf</button>
+            <p class="form-msg" id="dMsg" role="status"></p>
+          </form>
+          <div class="demo-shelf">
+            <div class="rail rail-demo" id="demoRail"></div>
+            <p class="small">Aisle 7, shelf 3. The middle label is the one you're editing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. BENEFITS BAND ============ -->
+    <section class="band band-yellow">
+      <div class="wrap benefits">
+        <div><b>Price changes in minutes</b><span>Update every store at once, instead of staff re-tagging shelves for days.</span></div>
+        <div><b>No more paper tags</b><span>Stop printing, cutting and swapping thousands of labels every week.</span></div>
+        <div><b>Prices that always match</b><span>The shelf shows exactly what the till charges, so shoppers aren't overcharged.</span></div>
+      </div>
+    </section>
+
+    <!-- ============ 7b. GALLERY: Pixie in real stores ============ -->
+    <section id="gallery" class="band">
+      <div class="wrap">
+        <h2>Pixie in the aisle</h2>
+        <p class="sub">From a corner shop counter to a fresh produce wall, Pixie takes the place of the paper tag on the shelf edge. Tap a photo to see it large, or compare it with the original.</p>
+        <div class="gal" id="gal"><!-- filled by JavaScript --></div>
+        <p class="note">Concept images: real store photos with Pixie labels added digitally, to show how the labels fit different stores.</p>
+      </div>
+      <dialog class="lb" id="lb" aria-label="Photo viewer">
+        <img id="lbImg" alt="">
+        <div class="lb-bar">
+          <p id="lbCap"></p>
+          <div class="lb-btns">
+            <button type="button" id="lbPrev" aria-label="Previous photo">←</button>
+            <button type="button" id="lbNext" aria-label="Next photo">→</button>
+            <button type="button" id="lbClose">Close</button>
+          </div>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- ============ 8. SPECS ============ -->
+    <section id="specs" class="band">
+      <div class="wrap narrow">
+        <h2>Specifications</h2>
+        <table class="spec">
+          <tr><th>Display</th><td>E-paper, in 1.6", 2.9", 4.2" and 7.5" sizes</td></tr>
+          <tr><th>Colours</th><td>Black and white, plus red or yellow highlight</td></tr>
+          <tr><th>Battery</th><td>Replaceable coin cells, up to 5 years at four updates a day</td></tr>
+          <tr><th>Update time</th><td>About 10 to 20 seconds per label</td></tr>
+          <tr><th>Connection</th><td>Encrypted radio to an in-store base station</td></tr>
+          <tr><th>Extras</th><td>Coloured LED, NFC tag for phone tap</td></tr>
+          <tr><th>Mounting</th><td>Clips onto standard shelf rails; adapters for peg hooks and freezer doors</td></tr>
+          <tr><th>Working temperature</th><td>0 °C to 40 °C; freezer model down to −25 °C</td></tr>
+        </table>
+        <p class="note">Sample specifications for this concept site. Replace them with Pixie's final figures.</p>
+      </div>
+    </section>
+
+    <!-- ============ 9. USE CASES (TABS) ============ -->
+    <section id="stores" class="band band-soft">
+      <div class="wrap">
+        <h2>Made for every kind of shelf</h2>
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ 10. FAQ ============ -->
+    <section id="faq" class="band">
+      <div class="wrap narrow">
+        <h2>Questions retailers ask</h2>
+        <details><summary>Does Pixie need Wi-Fi in the store?</summary><p>No. Labels talk to a small Pixie base station, which connects to the internet through your store network. One station covers a typical supermarket.</p></details>
+        <details><summary>What happens when the battery runs low?</summary><p>The dashboard warns you weeks ahead and lists which labels need new cells. The label keeps showing its last price even with a flat battery, because e-paper needs no power to hold an image.</p></details>
+        <details><summary>Can it connect to our pricing and till systems?</summary><p>Yes. Prices can be sent automatically from your existing systems, so the shelf and the till always agree.</p></details>
+        <details><summary>What if someone moves a label to the wrong shelf?</summary><p>Staff tap the label with a phone (using NFC) to see which product it belongs to, and re-link it in seconds.</p></details>
+        <details><summary>Can we try it in one aisle first?</summary><p>Yes. Most retailers start with a single aisle or store, then roll out once they've seen the time saved.</p></details>
+      </div>
+    </section>
+
+    <!-- ============ 11. CONTACT ============ -->
+    <section id="contact" class="band band-soft">
+      <div class="wrap contact">
+        <div>
+          <h2>Put Pixie on your shelves</h2>
+          <p class="sub">Tell us about your stores and we'll send sample labels and set up a 30-minute walkthrough of the dashboard.</p>
+          <p class="mail-line">Prefer email? <a href="mailto:hello@pixie.example">hello@pixie.example</a></p>
+        </div>
+        <form id="form" novalidate>
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" required>
+          <label for="email">Work email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <label for="storeCount">Number of stores</label>
+          <select id="storeCount" name="stores">
+            <option>1 to 10</option><option>11 to 100</option><option>101 to 500</option><option>More than 500</option>
+          </select>
+          <label for="msg">Anything we should know?</label>
+          <textarea id="msg" name="msg" rows="3"></textarea>
+          <button class="btn" type="submit">Request a demo</button>
+          <p class="form-msg" id="formMsg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 12. FOOTER ============ -->
+  <footer class="foot">
+    <div class="wrap">
+
+      <!-- closing call to action -->
+      <div class="foot-cta">
+        <div>
+          <h2>Ready to retire the paper tag?</h2>
+          <p>Start with one aisle. We'll send sample labels and show you the dashboard on a live call.</p>
+        </div>
+        <div class="foot-cta-btns">
+          <a href="#contact" class="btn btn-yellow">Book a demo</a>
+          <a href="#how" class="btn btn-line">Try the price demo</a>
+        </div>
+      </div>
+
+      <!-- link columns -->
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="logo" href="#top" aria-label="Pixie, back to top">
+            <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="19" rx="4" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="6" y="6" width="11" height="4" fill="#fff"/><rect x="18" y="12" width="8" height="5" rx="1" fill="var(--yellow)"/></svg>
+            Pixie
+          </a>
+          <p>Electronic shelf labels that clip onto your shelf rails and change price from one website, in every store at once.</p>
+          <ul class="foot-facts">
+            <li>4 label sizes</li><li>Black, white, red or yellow</li><li>Runs in any browser</li>
+          </ul>
+        </div>
+        <nav class="foot-col" aria-label="Product">
+          <h3>Product</h3>
+          <a href="#product">What Pixie is</a>
+          <a href="#look">Sizes and colours</a>
+          <a href="#breakdown">Inside the label</a>
+          <a href="#specs">Specifications</a>
+        </nav>
+        <nav class="foot-col" aria-label="Explore">
+          <h3>Explore</h3>
+          <a href="#how">How it works</a>
+          <a href="#gallery">Pixie in stores</a>
+          <a href="#stores">Use cases</a>
+          <a href="#faq">Questions</a>
+        </nav>
+        <div class="foot-col">
+          <h3>Talk to us</h3>
+          <p class="foot-line"><a href="mailto:hello@pixie.example">hello@pixie.example</a></p>
+          <p class="foot-line">Sales: Monday to Friday,<br>9:00 to 18:00</p>
+          <a href="#contact">Request sample labels</a>
+        </div>
+        <form class="foot-news" id="news" novalidate>
+          <h3>Launch updates</h3>
+          <p>News on pricing, new sizes and pilot programmes. About once a month.</p>
+          <div class="news-row">
+            <label for="newsEmail" class="sr">Email address</label>
+            <input id="newsEmail" type="email" autocomplete="email" placeholder="you@store.com">
+            <button class="btn btn-yellow" type="submit">Sign up</button>
+          </div>
+          <p class="news-msg" id="newsMsg" role="status"></p>
+        </form>
+      </div>
+
+      <!-- big wordmark -->
+      <div class="foot-mark" aria-hidden="true">pixie<i></i></div>
+
+      <!-- bottom bar -->
+      <div class="foot-bar">
+        <p>© <span id="year"></span> Pixie. A concept website; product details and photos are illustrative.</p>
+        <a href="#top" class="to-top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
