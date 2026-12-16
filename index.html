@@ -1,362 +1,438 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- The <head> holds information ABOUT the page: title, fonts, stylesheet. Nothing here shows on screen. -->
   <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pixie electronic shelf labels</title>
-  <meta name="claude:search" content="A product website for Pixie, a fictional electronic shelf label (ESL) that clips onto store shelf rails and is controlled from a web dashboard. Visitors tilt a 3D label in the hero, see what it is, preview it in different sizes and colours, explore a front and back breakdown of its parts, try a demo that sends a new price to labels on a rail, and browse a gallery of store photos with Pixie labels on the shelves. Clean white page with retail blue, yellow, red and green accents, built with plain HTML, CSS and JavaScript.">
-  <meta name="description" content="Pixie is an electronic shelf label that clips onto your shelf rails and updates its price from a website in seconds.">
+  <title>Ordo for Retail</title>
+  <meta name="claude:search" content="A one-page marketing website for Ordo\'s retail smart badge. It opens on a full-screen product video with the ordo logo on top, then a large statement line slides in from the right, followed by how it works, features, benefits, an FAQ and a contact form. Dark green and white. A product landing page built with plain HTML, CSS and JavaScript.">
+  <!-- Shown in Google results and link previews -->
+  <meta name="description" content="Ordo smart badges, worn by store staff, turn every walk down the aisle into live inventory, a store heat map and store status.">
 
+  <!-- Fonts (from Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Our stylesheet: all the looks live in styles.css -->
+  <link rel="stylesheet" href="styles.css?v=20261217i">
 </head>
 <body>
-  <div class="progress" id="progress" aria-hidden="true"></div>
-
-  <!-- ============ 1. HEADER / NAVIGATION ============ -->
-  <header class="nav">
-    <div class="nav-in">
-      <a class="logo" href="#top" aria-label="Pixie home">
-        <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="19" rx="4" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="6" y="6" width="11" height="4" fill="#fff"/><rect x="18" y="12" width="8" height="5" rx="1" fill="var(--yellow)"/></svg>
-        Pixie
-      </a>
-      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
-      <nav id="menu" class="menu">
-        <a href="#product">Product</a>
-        <a href="#look">How it looks</a>
-        <a href="#breakdown">Breakdown</a>
-        <a href="#how">How it works</a>
-        <a href="#gallery">In stores</a>
-        <a href="#specs">Specs</a>
-        <a href="#contact" class="nav-cta">Book a demo <span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h9M7.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      </nav>
-    </div>
+  <!-- ============ HEADER: rounded bar that stays at the top ============ -->
+  <header class="site-nav" id="siteNav">
+    <a class="logo" href="#top">ordo</a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteLinks"><span></span><span></span></button>
+    <nav class="site-links" id="siteLinks" aria-label="Main">
+      <a href="#problems">See the problem</a>
+      <a href="#solution">Product</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#roi">ROI</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="https://cal.com/ishika-ordo/chat-1-1" data-cal target="_blank" rel="noopener">Book a demo call</a>
   </header>
+
+  <!-- ============ BOOKING POP-UP: Ishika's calendar ============ -->
+  <div class="cal-modal" id="calModal" hidden>
+    <div class="cal-backdrop" data-close></div>
+    <div class="cal-box" role="dialog" aria-modal="true" aria-label="Book a demo call">
+      <div class="cal-bar">
+        <span>Book a demo call</span>
+        <a href="https://cal.com/ishika-ordo/chat-1-1" target="_blank" rel="noopener">Open in a new tab</a>
+        <button type="button" class="cal-close" data-close aria-label="Close">&times;</button>
+      </div>
+      <iframe id="calFrame" title="Book a demo call with Ordo" loading="lazy"></iframe>
+    </div>
+  </div>
+
+
 
   <main id="top">
 
-    <!-- ============ 2. HERO ============ -->
-    <section class="hero band" id="hero">
-      <div class="hero-text">
-        <h1>Meet Pixie, the shelf label that changes its own price.</h1>
-        <p class="lead">Pixie is an electronic shelf label. It clips onto the rails of your store shelves, and every price on it is changed from one website, in every store at once.</p>
-        <div class="hero-cta">
-          <a href="#look" class="btn">See every size</a>
-          <a href="#how" class="btn btn-ghost">Try the demo</a>
-        </div>
-      </div>
+    <!-- ============ HERO (full-screen video) ============ -->
+    <section class="hero">
+      <!-- muted + autoplay + loop + playsinline = plays by itself like a background -->
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline poster="hero-poster.jpg?v=2">
+        <source src="hero.mp4?v=2" type="video/mp4">
+      </video>
+      <!-- Dark fade over the video so white text stays readable -->
+      <div class="hero-shade"></div>
 
-      <!-- The picture: one big Pixie label that tilts in 3D as you move your mouse.
-           The .edge layers sit behind it to give the case real thickness,
-           and .glare is a soft light that follows your pointer. -->
-      <div class="stage3d" id="stage3d">
-        <div class="esl hero-esl" id="heroCard" tabindex="0" role="button">
-          <i class="edge" style="--z:-3px"></i><i class="edge" style="--z:-6px"></i><i class="edge" style="--z:-9px"></i><i class="edge" style="--z:-12px"></i><i class="edge" style="--z:-15px"></i>
-          <div class="scr"><b class="nm"></b><span class="sb"></span><span class="pr"><small>$</small><span class="w"></span><sup class="c"></sup></span><span class="un"></span><span class="pm"></span><i class="bc"></i></div>
-          <i class="glare"></i>
-          <i class="led"></i>
+      <!-- Sound on/off (browsers only autoplay muted video, so sound starts off) -->
+      <button class="sound-btn" id="soundBtn" type="button" aria-label="Turn sound on" aria-pressed="false">
+        <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+        <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+        <span class="sound-label">Sound on</span>
+      </button>
+
+      <div class="hero-top" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <p class="eyebrow">Smart badges for retail</p>
+        <h1>Google street map view of your store.</h1>
+        <p class="lead">
+          Ordo smart badges are worn by your store team. Every walk down an aisle
+          becomes live inventory, a store heat map and an up-to-date view of the floor.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="https://cal.com/ishika-ordo/chat-1-1" data-cal target="_blank" rel="noopener">Book a demo call</a>
+          <a class="btn btn-ghost" href="#problems">See the problem</a>
         </div>
-        <div class="floor"></div>
       </div>
-      <p class="hint">Move your pointer, or drag on a phone, to tilt the label. Click or tap it to switch between the regular and promotion price.</p>
     </section>
 
-    <!-- ============ 2b. LIVE LABEL WALL ============ -->
-    <section id="wall" class="band wall-band">
-      <div class="wrap">
-        <div class="wall-head">
-          <div>
-            <h2>One click. Every shelf.</h2>
-            <p class="sub">Pick a campaign and send it. Every Pixie label in the aisle redraws in seconds, one after another, and flashes its LED to confirm. Hover over any label to refresh it on its own.</p>
+    <!-- ============ STATEMENT (words darken one by one as you scroll) ============ -->
+    <section class="section statement">
+      <div class="container">
+        <h2 id="statementLine">
+          Your system can be wrong,
+          but your shelves never lie.
+        </h2>
+      </div>
+    </section>
+
+    <!-- ============ THE PROBLEM: the store photo turns into a spatial view, with the numbers ============ -->
+    <section class="spatial" id="problems">
+      <div class="spatial-sticky">
+        <canvas id="spatialCanvas" role="img" aria-label="A supermarket being scanned into a spatial view"></canvas>
+        <div class="spatial-shade"></div>
+        <div class="container spatial-grid">
+          <div class="spatial-copy">
+            <p class="eyebrow">The problem</p>
+            <h2>What your shelves aren't telling you</h2>
+            <p class="spatial-lead">Every store is losing money in places nobody is looking.</p>
+            <ul class="spatial-points">
+              <li>Out of stock: is your ERP reflecting the shelf's actual state?</li>
+              <li>Planogram compliance: is every product where it should be?</li>
+              <li>Shrink: what's leaving without being paid for?</li>
+            </ul>
           </div>
-          <div class="campaign">
-            <div class="camp-top"><b id="wallCount">Aisle 7</b><span class="state" id="wallState">Regular prices</span></div>
-            <div class="seg" id="campSeg">
-              <button type="button" data-c="sale" aria-pressed="true">Weekend sale</button>
-              <button type="button" data-c="member" aria-pressed="false">Member price</button>
-              <button type="button" data-c="regular" aria-pressed="false">Regular</button>
+          <div class="spatial-charts">
+              <div class="chart" data-at="0.42">
+                <span class="chart-title">Out of stock</span>
+                <strong>5.8&ndash;6.5%</strong>
+                <svg class="pie" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" class="pie-bg"/><circle cx="21" cy="21" r="10" class="pie-slice" style="--v:6.5"/></svg>
+                <p>of grocery items are missing from the shelf on an average day.</p>
+              </div>
+              <div class="chart" data-at="0.56">
+                <span class="chart-title">Profit lost to shrink</span>
+                <strong>76.2%</strong>
+                <svg class="pie" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" class="pie-bg"/><circle cx="21" cy="21" r="10" class="pie-slice" style="--v:76.2"/></svg>
+                <p>of a grocer&rsquo;s net profit margin is erased by average shrink losses.</p>
+              </div>
+              <div class="chart" data-at="0.7">
+                <span class="chart-title">Planogram</span>
+                <strong>3 in 4</strong>
+                <svg class="pie" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" class="pie-bg"/><circle cx="21" cy="21" r="10" class="pie-slice" style="--v:75"/></svg>
+                <p>retailers fall short of 80% shelf accuracy.</p>
+              </div>
+              <div class="chart chart-plain" data-at="0.84">
+                <span class="chart-title">Direct store delivery</span>
+                <strong>Every truck</strong>
+                <p>checked against the invoice at the back door</p>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE SOLUTION ============ -->
+    <!-- The solution: the badge's features as colour panels; scrolling opens them one by one -->
+    <section class="feats-scroll" id="solution">
+      <div class="feats-sticky">
+        <div class="container">
+          <div class="feats-head">
+            <p class="eyebrow eyebrow-dark">The Ordo Smart Badge</p>
+            <h2>Everything it does, in about 100 grams.</h2>
+          </div>
+          <div class="fx" id="feats">
+            <!-- Left: the badge stays put; the box's colour and text change with the chosen spec -->
+            <div class="fx-stage" id="fxStage" style="--bg:#5d6367">
+              <div class="fx-copy" id="fxCopy" aria-live="polite">
+                <span class="fx-num" id="fxNum">01</span>
+                <h3 id="fxTitle">Two wide cameras</h3>
+                <p id="fxDesc">One camera faces each side of the aisle, so both shelves are captured in a single walk.</p>
+              </div>
+              <div class="fx-badge"><img src="assets/badge.png" alt="The Ordo smart badge"><span class="fx-spot" style="left:65.5%;top:41.9%"></span><span class="fx-spot" style="left:3.5%;top:40.4%"></span><span class="fx-spot" style="left:28.5%;top:43.4%"></span><span class="fx-spot" style="left:25%;top:64%"></span><span class="fx-spot" style="left:29%;top:37%"></span><span class="fx-spot" style="left:94.5%;top:60%"></span></div>
             </div>
-            <button type="button" class="btn" id="wallBtn">Send to shelf</button>
-            <div class="meter" aria-hidden="true"><i id="wallBar"></i></div>
-            <p class="wall-stat" id="wallStat" role="status">Choose a campaign, then send it.</p>
-          </div>
-        </div>
-        <div class="wall-card"><div class="wall" id="wallBox" aria-label="Aisle shelves with rows of Pixie electronic labels"></div></div>
-      </div>
-    </section>
-
-    <!-- ============ 3. WHAT PIXIE IS ============ -->
-    <section id="product" class="band band-blue">
-      <div class="wrap">
-        <h2>What Pixie is</h2>
-        <p class="sub">A small screen that replaces the paper price tag. It looks like paper, it stays on the shelf for years, and you never have to print or swap it by hand again.</p>
-        <div class="trio">
-          <article>
-            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="40" height="24" rx="4"/><path d="M10 20h14M10 28h8"/><path d="M32 30h6" stroke="var(--yellow)"/></svg>
-            <h3>A digital price label</h3>
-            <p>An e-paper screen shows the product, price, unit price and any promotion. It's sharp in bright light and readable from any angle, just like printed paper.</p>
-          </article>
-          <article>
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 30h44M2 38h44"/><rect x="12" y="14" width="24" height="18" rx="3"/><path d="M18 32v4M30 32v4"/></svg>
-            <h3>Clips onto your shelf rail</h3>
-            <p>Pixie snaps onto the standard price rail on the front edge of your shelves. No wires and no tools. Staff can fit a whole aisle in minutes.</p>
-          </article>
-          <article>
-            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="6" width="40" height="28" rx="3"/><path d="M4 13h40M16 42h16M24 34v8"/><circle cx="9" cy="9.5" r=".5"/></svg>
-            <h3>Run from a website</h3>
-            <p>Change one price or ten thousand from the Pixie dashboard in your browser. Updates reach the shelf over a secure in-store radio connection.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 4. HOW IT LOOKS (live preview) ============ -->
-    <section id="look" class="band">
-      <div class="wrap">
-        <h2>How it looks</h2>
-        <p class="sub">Pick a size and colour, then turn the label around to see the back: the rail clips, battery door and radio.</p>
-        <div class="look">
-          <div class="stage">
-            <div class="viewer" id="viewer" role="img" aria-label="3D model of the Pixie label. Drag it to turn it around.">
-              <div class="flip" id="flip"></div>
-              <div class="v-floor"></div>
-            </div>
-            <div class="seg view-btns" id="viewBtns">
-              <button type="button" data-view="front" aria-pressed="true">Front</button>
-              <button type="button" data-view="back" aria-pressed="false">Back</button>
-              <button type="button" data-view="spin" aria-pressed="false">Spin</button>
-            </div>
-            <p class="stage-cap" id="lookCap"></p>
-            <p class="drag-hint">Drag the label to turn it around.</p>
-          </div>
-          <div class="controls">
-            <fieldset><legend>Size</legend><div class="seg" id="sizeSeg"></div></fieldset>
-            <fieldset><legend>Screen colours</legend><div class="seg" id="inkSeg"></div></fieldset>
-            <fieldset><legend>Show</legend><div class="seg" id="modeSeg"></div></fieldset>
+            <!-- Right: the six specs, top to bottom -->
+            <ol class="fx-list" aria-label="Badge features">
+              <li><button type="button" class="fx-row on" data-i="0" data-bg="#5d6367" data-title="Two wide cameras" data-desc="One camera faces each side of the aisle, so both shelves are captured in a single walk." aria-pressed="true"><span class="fx-n">01</span><span class="fx-t">Two wide cameras</span><span class="fx-dot" style="--c:#5d6367" aria-hidden="true"></span></button></li>
+              <li><button type="button" class="fx-row" data-i="1" data-bg="#111416" data-title="Depth sensor" data-desc="Measures every shelf in 3D, so it knows how deep a gap is, not just that it&#x27;s there." aria-pressed="false"><span class="fx-n">02</span><span class="fx-t">Depth sensor</span><span class="fx-dot" style="--c:#111416" aria-hidden="true"></span></button></li>
+              <li><button type="button" class="fx-row" data-i="2" data-bg="#2f6b55" data-title="Faces blurred on the badge" data-desc="Faces are blurred on the badge itself, before any footage leaves the store." aria-pressed="false"><span class="fx-n">03</span><span class="fx-t">Faces blurred on the badge</span><span class="fx-dot" style="--c:#2f6b55" aria-hidden="true"></span></button></li>
+              <li><button type="button" class="fx-row" data-i="3" data-bg="#5f6a3a" data-title="Recording light and pause button" data-desc="A red light shows when it&#x27;s recording. One press of the side button pauses it." aria-pressed="false"><span class="fx-n">04</span><span class="fx-t">Recording light and pause button</span><span class="fx-dot" style="--c:#5f6a3a" aria-hidden="true"></span></button></li>
+              <li><button type="button" class="fx-row" data-i="4" data-bg="#2b3d44" data-title="8–10 hour battery" data-desc="Lasts a full shift on one charge, then tops up overnight on the dock." aria-pressed="false"><span class="fx-n">05</span><span class="fx-t">8–10 hour battery</span><span class="fx-dot" style="--c:#2b3d44" aria-hidden="true"></span></button></li>
+              <li><button type="button" class="fx-row" data-i="5" data-bg="#1c3a2f" data-title="About 100 g" data-desc="Lighter than a phone. After a few minutes, staff forget it&#x27;s there." aria-pressed="false"><span class="fx-n">06</span><span class="fx-t">About 100 g</span><span class="fx-dot" style="--c:#1c3a2f" aria-hidden="true"></span></button></li>
+            </ol>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ 5. BREAKDOWN ============ -->
-    <section id="breakdown" class="band band-soft">
-      <div class="wrap">
-        <h2>Pixie, piece by piece</h2>
-        <p class="sub">Everything a paper label can't do is packed into a case about the thickness of a pencil. Tap a number to see what that part does.</p>
-        <div class="bd" id="bd">
-          <div class="views">
-            <figure class="diag" id="front"><figcaption>Front</figcaption></figure>
-            <figure class="diag">
-              <div class="back"></div>
-              <figcaption>Back</figcaption>
-            </figure>
+
+    <!-- ============ FEATURES ============ -->
+    <!-- ============ CAPTURE: the shelf turns into a digital scan as you scroll ============ -->
+    <section class="capture" id="capture">
+      <div class="capture-sticky">
+        <div class="container capture-grid">
+          <div class="capture-copy">
+            <p class="worn-kicker">What Ordo tells you</p>
+            <h2 class="worn-title">Your whole store,<br>captured as staff walk.</h2>
+            <p class="worn-lead">Every shift becomes a fresh picture of every shelf. Nobody stops to scan anything.</p>
+            <ul class="worn-points">
+              <li>See what&rsquo;s on every shelf, every shift</li>
+              <li>Fix the gaps before your shoppers notice</li>
+              <li>As an owner, see what&rsquo;s in your store sitting at home</li>
+              <li>Keep the ERP system updated</li>
+              <li>Identify theft-prone areas</li>
+              <li>See what your customer actually sees</li>
+            </ul>
+          </div>
+          <div class="capture-frame" id="captureFrame">
+            <canvas id="captureCanvas" role="img" aria-label="A store shelf turning into a digital scan, with gaps and labels marked"></canvas>
+            <span class="scan-tag" data-at="0.3" style="left:4%;top:22%">Bay 1 &middot; 7 shelves mapped</span>
+            <span class="scan-tag bad below" data-at="0.52" style="left:30.3%;top:79.5%">Knocked over &middot; 6 items</span>
+            <span class="scan-tag bad" data-at="0.73" style="left:50.6%;top:46%">Low stock &middot; 40% full</span>
+            <span class="scan-tag bad" data-at="0.85" style="right:18.75%;top:67.4%">Gap &middot; 3 facings missing</span>
+            <span class="scan-tag" data-at="0.98" style="left:4%;top:91.5%">Price labels matched &middot; 214 of 214</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ 6. HOW IT WORKS + DEMO ============ -->
-    <section id="how" class="band">
-      <div class="wrap">
-        <h2>How a new price reaches the shelf</h2>
-        <ol class="steps">
-          <li><h3>Change it online</h3></li>
-          <li><h3>The store receives it</h3></li>
-          <li><h3>The label redraws</h3></li>
-        </ol>
-
-        <div class="demo">
-          <form class="dash" id="dash" novalidate>
-            <div class="dash-top"><b>Pixie dashboard</b><span>Store 014 · Aisle 7 · Label A7-03</span></div>
-            <label for="dName">Product name</label>
-            <input id="dName" maxlength="28" value="Organic oat milk">
-            <div class="two">
-              <div><label for="dPrice">Price ($)</label><input id="dPrice" inputmode="decimal" value="2.49"></div>
-              <div><label for="dUnit">Size / unit</label><input id="dUnit" maxlength="20" value="1 L carton"></div>
-            </div>
-            <label for="dPromo">Promotion text (optional)</label>
-            <input id="dPromo" maxlength="14" placeholder="e.g. 2 for $4">
-            <label class="check"><input type="checkbox" id="dLed" checked> Flash the LED so staff can find it</label>
-            <button class="btn" type="submit">Send to shelf</button>
-            <p class="form-msg" id="dMsg" role="status"></p>
-          </form>
-          <div class="demo-shelf">
-            <div class="rail rail-demo" id="demoRail"></div>
-            <p class="small">Aisle 7, shelf 3. The middle label is the one you're editing.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 7. BENEFITS BAND ============ -->
-    <section class="band band-yellow">
-      <div class="wrap benefits">
-        <div><b>Price changes in minutes</b><span>Update every store at once, instead of staff re-tagging shelves for days.</span></div>
-        <div><b>No more paper tags</b><span>Stop printing, cutting and swapping thousands of labels every week.</span></div>
-        <div><b>Prices that always match</b><span>The shelf shows exactly what the till charges, so shoppers aren't overcharged.</span></div>
-      </div>
-    </section>
-
-    <!-- ============ 7b. GALLERY: Pixie in real stores ============ -->
-    <section id="gallery" class="band">
-      <div class="wrap">
-        <h2>Pixie in the aisle</h2>
-        <p class="sub">From a corner shop counter to a fresh produce wall, Pixie takes the place of the paper tag on the shelf edge. Tap a photo to see it large, or compare it with the original.</p>
-        <div class="gal" id="gal"><!-- filled by JavaScript --></div>
-        <p class="note">Concept images: real store photos with Pixie labels added digitally, to show how the labels fit different stores.</p>
-      </div>
-      <dialog class="lb" id="lb" aria-label="Photo viewer">
-        <img id="lbImg" alt="">
-        <div class="lb-bar">
-          <p id="lbCap"></p>
-          <div class="lb-btns">
-            <button type="button" id="lbPrev" aria-label="Previous photo">←</button>
-            <button type="button" id="lbNext" aria-label="Next photo">→</button>
-            <button type="button" id="lbClose">Close</button>
-          </div>
-        </div>
-      </dialog>
-    </section>
-
-    <!-- ============ 8. SPECS ============ -->
-    <section id="specs" class="band">
-      <div class="wrap narrow">
-        <h2>Specifications</h2>
-        <table class="spec">
-          <tr><th>Display</th><td>E-paper, in 1.6", 2.9", 4.2" and 7.5" sizes</td></tr>
-          <tr><th>Colours</th><td>Black and white, plus red or yellow highlight</td></tr>
-          <tr><th>Battery</th><td>Replaceable coin cells, up to 5 years at four updates a day</td></tr>
-          <tr><th>Update time</th><td>About 10 to 20 seconds per label</td></tr>
-          <tr><th>Connection</th><td>Encrypted radio to an in-store base station</td></tr>
-          <tr><th>Extras</th><td>Coloured LED, NFC tag for phone tap</td></tr>
-          <tr><th>Mounting</th><td>Clips onto standard shelf rails; adapters for peg hooks and freezer doors</td></tr>
-          <tr><th>Working temperature</th><td>0 °C to 40 °C; freezer model down to −25 °C</td></tr>
-        </table>
-        <p class="note">Sample specifications for this concept site. Replace them with Pixie's final figures.</p>
-      </div>
-    </section>
-
-    <!-- ============ 9. USE CASES (TABS) ============ -->
-    <section id="stores" class="band band-soft">
-      <div class="wrap">
-        <h2>Made for every kind of shelf</h2>
-        <div class="tabs" role="tablist" id="tabs"></div>
-        <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- ============ 10. FAQ ============ -->
-    <section id="faq" class="band">
-      <div class="wrap narrow">
-        <h2>Questions retailers ask</h2>
-        <details><summary>Does Pixie need Wi-Fi in the store?</summary><p>No. Labels talk to a small Pixie base station, which connects to the internet through your store network. One station covers a typical supermarket.</p></details>
-        <details><summary>What happens when the battery runs low?</summary><p>The dashboard warns you weeks ahead and lists which labels need new cells. The label keeps showing its last price even with a flat battery, because e-paper needs no power to hold an image.</p></details>
-        <details><summary>Can it connect to our pricing and till systems?</summary><p>Yes. Prices can be sent automatically from your existing systems, so the shelf and the till always agree.</p></details>
-        <details><summary>What if someone moves a label to the wrong shelf?</summary><p>Staff tap the label with a phone (using NFC) to see which product it belongs to, and re-link it in seconds.</p></details>
-        <details><summary>Can we try it in one aisle first?</summary><p>Yes. Most retailers start with a single aisle or store, then roll out once they've seen the time saved.</p></details>
-      </div>
-    </section>
-
-    <!-- ============ 11. CONTACT ============ -->
-    <section id="contact" class="band band-soft">
-      <div class="wrap contact">
-        <div>
-          <h2>Put Pixie on your shelves</h2>
-          <p class="sub">Tell us about your stores and we'll send sample labels and set up a 30-minute walkthrough of the dashboard.</p>
-          <p class="mail-line">Prefer email? <a href="mailto:hello@pixie.example">hello@pixie.example</a></p>
-        </div>
-        <form id="form" novalidate>
-          <label for="name">Your name</label>
-          <input id="name" name="name" autocomplete="name" required>
-          <label for="email">Work email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required>
-          <label for="storeCount">Number of stores</label>
-          <select id="storeCount" name="stores">
-            <option>1 to 10</option><option>11 to 100</option><option>101 to 500</option><option>More than 500</option>
-          </select>
-          <label for="msg">Anything we should know?</label>
-          <textarea id="msg" name="msg" rows="3"></textarea>
-          <button class="btn" type="submit">Request a demo</button>
-          <p class="form-msg" id="formMsg" role="status"></p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <!-- ============ 12. FOOTER ============ -->
-  <footer class="foot">
-    <div class="wrap">
-
-      <!-- closing call to action -->
-      <div class="foot-cta">
-        <div>
-          <h2>Ready to retire the paper tag?</h2>
-          <p>Start with one aisle. We'll send sample labels and show you the dashboard on a live call.</p>
-        </div>
-        <div class="foot-cta-btns">
-          <a href="#contact" class="btn btn-yellow">Book a demo</a>
-          <a href="#how" class="btn btn-line">Try the price demo</a>
-        </div>
-      </div>
-
-      <!-- link columns -->
-      <div class="foot-grid">
-        <div class="foot-brand">
-          <a class="logo" href="#top" aria-label="Pixie, back to top">
-            <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="19" rx="4" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="6" y="6" width="11" height="4" fill="#fff"/><rect x="18" y="12" width="8" height="5" rx="1" fill="var(--yellow)"/></svg>
-            Pixie
-          </a>
-          <p>Electronic shelf labels that clip onto your shelf rails and change price from one website, in every store at once.</p>
-          <ul class="foot-facts">
-            <li>4 label sizes</li><li>Black, white, red or yellow</li><li>Runs in any browser</li>
+    <section class="privacy" id="privacy">
+      <img class="privacy-bg" src="assets/privacy.webp" alt="">
+      <div class="privacy-shade" aria-hidden="true"></div>
+      <div class="container">
+        <div class="privacy-copy">
+          <p class="privacy-eyebrow reveal slide-left">Privacy</p>
+          <h2 class="reveal slide-left">It tracks shelves, not people.</h2>
+          <ul class="privacy-list">
+            <li class="reveal slide-left"><strong>Faces blurred on the badge</strong><span>Customer privacy is our priority.<br>Faces are blurred on the badge itself by our local AI model, so the footage never reaches Ordo&rsquo;s servers or any third party&rsquo;s.</span></li>
           </ul>
         </div>
-        <nav class="foot-col" aria-label="Product">
-          <h3>Product</h3>
-          <a href="#product">What Pixie is</a>
-          <a href="#look">Sizes and colours</a>
-          <a href="#breakdown">Inside the label</a>
-          <a href="#specs">Specifications</a>
-        </nav>
-        <nav class="foot-col" aria-label="Explore">
-          <h3>Explore</h3>
-          <a href="#how">How it works</a>
-          <a href="#gallery">Pixie in stores</a>
-          <a href="#stores">Use cases</a>
-          <a href="#faq">Questions</a>
-        </nav>
-        <div class="foot-col">
-          <h3>Talk to us</h3>
-          <p class="foot-line"><a href="mailto:hello@pixie.example">hello@pixie.example</a></p>
-          <p class="foot-line">Sales: Monday to Friday,<br>9:00 to 18:00</p>
-          <a href="#contact">Request sample labels</a>
+      </div>
+    </section>
+
+
+    <!-- ============ SEES IT ALL: camera eyes + ROI calculator ============ -->
+    <section class="sees" id="roi">
+      <div class="container sees-grid">
+        <div class="sees-copy reveal">
+          <h2>Ordo sees it all.<br>Never misses a call.</h2>
+          <p>Every gap, every mis-placed product, every wrong price, spotted on a normal shift. See what out-of-stocks are costing your stores today.</p>
+          <button class="btn sees-btn" type="button" id="roiOpen" aria-expanded="false" aria-controls="roiCalc">Calculate my ROI</button>
         </div>
-        <form class="foot-news" id="news" novalidate>
-          <h3>Launch updates</h3>
-          <p>News on pricing, new sizes and pilot programmes. About once a month.</p>
-          <div class="news-row">
-            <label for="newsEmail" class="sr">Email address</label>
-            <input id="newsEmail" type="email" autocomplete="email" placeholder="you@store.com">
-            <button class="btn btn-yellow" type="submit">Sign up</button>
+        <div class="sees-eyes" id="eyes">
+          <svg class="eye" viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <radialGradient id="glassL" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#2d4a52"/><stop offset=".55" stop-color="#0f1e23"/><stop offset="1" stop-color="#050a0c"/></radialGradient>
+                <radialGradient id="rimL" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#4a5559"/><stop offset="1" stop-color="#1a2124"/></radialGradient>
+                <clipPath id="clipL"><circle cx="100" cy="100" r="72"/></clipPath>
+              </defs>
+              <g class="eye-body">
+              <circle cx="100" cy="100" r="98" fill="#162022"/>
+              <circle cx="100" cy="100" r="84" fill="url(#rimL)"/>
+              <circle cx="100" cy="100" r="74" fill="#0b1114"/>
+              <g clip-path="url(#clipL)">
+                <g class="eye-look">
+                  <circle cx="100" cy="100" r="62" fill="url(#glassL)"/>
+                  <circle cx="100" cy="100" r="44" fill="none" stroke="#3f7f72" stroke-width="2" opacity=".7"/>
+                  <circle cx="100" cy="100" r="34" fill="none" stroke="#6fb7a3" stroke-width="1.5" opacity=".45"/>
+                  <circle cx="100" cy="100" r="24" fill="#03080a"/>
+                  <circle cx="100" cy="100" r="24" fill="none" stroke="#1f3a40" stroke-width="3"/>
+                  <ellipse cx="84" cy="80" rx="13" ry="8" fill="#fff" opacity=".55" transform="rotate(-30 84 80)"/>
+                  <circle cx="118" cy="120" r="4" fill="#fff" opacity=".35"/>
+                </g>
+              </g>
+              </g>
+            </svg>
+          <svg class="eye" viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <radialGradient id="glassR" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#2d4a52"/><stop offset=".55" stop-color="#0f1e23"/><stop offset="1" stop-color="#050a0c"/></radialGradient>
+                <radialGradient id="rimR" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#4a5559"/><stop offset="1" stop-color="#1a2124"/></radialGradient>
+                <clipPath id="clipR"><circle cx="100" cy="100" r="72"/></clipPath>
+              </defs>
+              <g class="eye-body">
+              <circle cx="100" cy="100" r="98" fill="#162022"/>
+              <circle cx="100" cy="100" r="84" fill="url(#rimR)"/>
+              <circle cx="100" cy="100" r="74" fill="#0b1114"/>
+              <g clip-path="url(#clipR)">
+                <g class="eye-look">
+                  <circle cx="100" cy="100" r="62" fill="url(#glassR)"/>
+                  <circle cx="100" cy="100" r="44" fill="none" stroke="#3f7f72" stroke-width="2" opacity=".7"/>
+                  <circle cx="100" cy="100" r="34" fill="none" stroke="#6fb7a3" stroke-width="1.5" opacity=".45"/>
+                  <circle cx="100" cy="100" r="24" fill="#03080a"/>
+                  <circle cx="100" cy="100" r="24" fill="none" stroke="#1f3a40" stroke-width="3"/>
+                  <ellipse cx="84" cy="80" rx="13" ry="8" fill="#fff" opacity=".55" transform="rotate(-30 84 80)"/>
+                  <circle cx="118" cy="120" r="4" fill="#fff" opacity=".35"/>
+                </g>
+              </g>
+              </g>
+            </svg>
+        </div>
+      </div>
+      <!-- The cost of empty shelves, from the product note -->
+      <div class="container">
+        <div class="loss reveal">
+          <div class="loss-figure">
+            <strong>$600,000</strong>
+            <p>a year, per store, <em>lost to empty shelves</em></p>
           </div>
-          <p class="news-msg" id="newsMsg" role="status"></p>
-        </form>
+          <p class="loss-why">Across <b>15,000 sq ft</b> and <b>8 aisles</b>, a typical <b><em>$15M</em></b> grocery store <b>loses 4%</b> of its <b>annual sales</b> to empty shelves.</p>
+        </div>
+        <p class="loss-tag reveal">Now every shift is a store audit.</p>
+      </div>
+      <div class="container">
+        <div class="roi" id="roiCalc" hidden>
+          <h3 class="roi-title">What are empty shelves costing you?</h3>
+          <p class="roi-intro">Estimate how much your stores lose each year to out-of-stocks, which is the money you could win back by catching gaps sooner. Best guesses are fine; the typical ranges are common industry benchmarks.</p>
+          <form class="roi-form" id="roiForm" novalidate>
+            <div class="roi-field">
+              <label class="roi-box"><span class="sr-only">Number of stores</span><input type="number" id="roiStores" min="1" step="1" placeholder="Number of stores" inputmode="numeric"></label>
+            </div>
+            <div class="roi-field">
+              <label class="roi-box"><span class="roi-unit">$</span><span class="sr-only">Average item price</span><input type="number" id="roiPrice" min="0" step="0.01" placeholder="Average item price" inputmode="decimal"></label>
+            </div>
+            <div class="roi-field">
+              <label class="roi-box"><span class="roi-unit">%</span><span class="sr-only">Average gross margin</span><input type="number" id="roiMargin" min="0" max="100" step="0.5" placeholder="Average gross margin" inputmode="decimal"></label>
+              <p class="roi-hint">* Typical range: 30&ndash;40%</p>
+            </div>
+            <div class="roi-field">
+              <label class="roi-box"><span class="roi-unit">%</span><span class="sr-only">Estimated out-of-stock rate</span><input type="number" id="roiOos" min="0" max="100" step="0.5" placeholder="Estimated OOS rate" inputmode="decimal"></label>
+              <p class="roi-hint">* Typical range: 3&ndash;8%</p>
+            </div>
+            <button class="roi-go" type="submit">Calculate my cost</button>
+            <p class="roi-error" id="roiError" hidden>Fill in all four boxes to see your estimate.</p>
+          </form>
+          <div class="roi-out" id="roiOut" hidden>
+            <div><span class="roi-label">Sales lost to empty shelves, per year</span><strong id="roiLost">$0</strong></div>
+            <div class="roi-win"><span class="roi-label">Gross profit lost, per year</span><strong id="roiProfit">$0</strong></div>
+            <p class="roi-back">This is what out-of-stocks are costing you today, and what you could potentially make back by keeping shelves full.</p>
+          </div>
+          <div class="roi-notes">
+            <p>How we estimate it, using common retail benchmarks:</p>
+            <ul>
+              <li>About 40,000 different items on the shelves in each store</li>
+              <li>Each item sells about 0.4 units a day</li>
+              <li>About half of shoppers who find an empty shelf buy something else instead, so only half of those sales are lost</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <!-- <details> opens and closes by itself. No JavaScript needed. -->
+    <section class="section" id="faq">
+      <div class="container narrow">
+        <h2 class="reveal">Questions</h2>
+
+        <details class="reveal">
+          <summary>Do we need to install cameras in the store?</summary>
+          <p>No. The badge is worn by staff, so there is nothing to mount on shelves or ceilings.</p>
+        </details>
+        <details class="reveal">
+          <summary>What about customer and staff privacy?</summary>
+          <p>Faces are blurred on the device itself, before images are sent anywhere.</p>
+        </details>
+        <details class="reveal">
+          <summary>How does the data get from the badge to the dashboard?</summary>
+          <p>The badge sends images to Ordo's cloud over the store's Wi-Fi, where they are processed in real time.</p>
+        </details>
+        <details class="reveal">
+          <summary>How do we get started?</summary>
+          <p>Most teams start with a pilot in one store. <a href="https://cal.com/ishika-ordo/chat-1-1" data-cal target="_blank" rel="noopener">Book a demo call</a> and we will set it up.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ ALSO FROM ORDO: the electronic shelf label ============ -->
+    <section class="esl" id="esl">
+      <div class="container esl-grid">
+        <div class="esl-copy">
+          <p class="esl-kicker reveal">Also from Ordo</p>
+          <h2 class="reveal">Meet the Ordo ESL.</h2>
+          <p class="esl-lead reveal">Electronic shelf labels that keep every price right.<br>Change a price once and every shelf in every store updates, no paper tags, and always matching the till.</p>
+          <a class="btn esl-btn reveal" href="https://cal.com/ishika-ordo/chat-1-1" data-cal target="_blank" rel="noopener">Explore Ordo ESL</a>
+        </div>
+
+        <!-- Interactive 3D model of the Ordo label: drag to turn, pick size / colour / price -->
+        <div class="lm reveal" id="eslModel">
+          <div class="lm-viewer" id="lmViewer" role="img" aria-label="3D model of the Ordo shelf label. Drag it to turn it around.">
+            <div class="lm-flip" id="lmFlip"></div>
+            <div class="lm-floor"></div>
+            <span class="lm-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 12h8M8 12l3-3M8 12l3 3M16 12l-3-3M16 12l-3 3"/></svg>Drag to rotate</span>
+          </div>
+          <p class="lm-cap" id="lmCap"></p>
+          <div class="lm-controls">
+            <div class="lm-row"><span class="lm-lab" id="lmViewLab">View</span><div class="lm-seg" id="lmViews" role="group" aria-labelledby="lmViewLab">
+              <button type="button" data-view="front" aria-pressed="false">Front</button>
+              <button type="button" data-view="back" aria-pressed="false">Back</button>
+              <button type="button" data-view="spin" aria-pressed="true">Spin</button>
+            </div></div>
+            <div class="lm-row"><span class="lm-lab" id="lmSizeLab">Size</span><div class="lm-seg" id="lmSize" role="group" aria-labelledby="lmSizeLab"></div></div>
+            <div class="lm-row"><span class="lm-lab" id="lmInkLab">Display</span><div class="lm-seg" id="lmInk" role="group" aria-labelledby="lmInkLab"></div></div>
+            <div class="lm-row"><span class="lm-lab" id="lmModeLab">Price</span><div class="lm-seg" id="lmMode" role="group" aria-labelledby="lmModeLab"></div></div>
+          </div>
+        </div>
       </div>
 
-      <!-- big wordmark -->
-      <div class="foot-mark" aria-hidden="true">pixie<i></i></div>
+    </section>
 
-      <!-- bottom bar -->
-      <div class="foot-bar">
-        <p>© <span id="year"></span> Pixie. A concept website; product details and photos are illustrative.</p>
-        <a href="#top" class="to-top">Back to top ↑</a>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <img class="footer-bg" src="assets/footer2.webp" alt="" loading="lazy">
+    <div class="footer-shade" aria-hidden="true"></div>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <h2 class="footer-mark"><em>Ordo</em></h2>
+        <p class="footer-tag">Bring everything in order.</p>
+      </div>
+      <div class="footer-grid">
+        <ul class="footer-links">
+          <li><a href="#solution">Product</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <ul class="footer-links">
+          <li><a href="https://heyordo.com" target="_blank" rel="noopener">About</a></li>
+          <li><a href="https://cal.com/ishika-ordo/chat-1-1" data-cal target="_blank" rel="noopener">Talk with us</a></li>
+        </ul>
+        <div class="footer-side">
+          <div class="footer-social">
+            <a href="https://www.instagram.com/heyordo_/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07ZM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.86 5.86 0 0 0-2.13 1.38A5.86 5.86 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.73 1.46 1.38 2.13a5.86 5.86 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.13-1.38 5.86 5.86 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.13A5.86 5.86 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg></a>
+            <a href="https://x.com/heyordo" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg></a>
+            <a href="https://www.linkedin.com/company/heyordo/home/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.852 3.37-1.852 3.601 0 4.267 2.37 4.267 5.455v6.288ZM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.063 2.063 0 1 1 2.063 2.065Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z"/></svg></a>
+            <a href="mailto:founders@heyordo.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm10 8.5L3.07 6h17.86L12 12.5Zm-1.2 1.4L3 8.4V19h18V8.4l-7.8 5.5a1 1 0 0 1-1.4 0Z"/></svg></a>
+          </div>
+          <p class="footer-eyebrow">Stay updated</p>
+          <p class="footer-note">Early news, exclusive drops. No spam.</p>
+          <form class="footer-form" id="footerForm" novalidate>
+            <label class="sr-only" for="footerEmail">Email address</label>
+            <input type="email" id="footerEmail" placeholder="Email address" autocomplete="email" required>
+            <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></button>
+          </form>
+          <p class="footer-thanks" id="footerThanks" hidden>Thanks, you're on the list.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          <div>&copy; <span id="year"></span> Ordo Inc. &nbsp;&middot;&nbsp; Designed with <span class="heart">&hearts;</span> in San Francisco.</div>
+          <div class="footer-addr">Ordion Labs Inc &nbsp;&middot;&nbsp; 251 Little Falls Drive, Wilmington, DE 19808, United States</div>
+        </div>
+        <div class="footer-legal">
+          <a href="https://heyordo.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
+          <a href="https://heyordo.com/terms" target="_blank" rel="noopener">Terms of Service</a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <!-- Our JavaScript. Loaded last so the page above already exists when it runs. -->
+  <script src="script.js?v=20261217h"></script>
+
+  <!-- The 3D badge. Three.js (a 3D library) is loaded from unpkg.com. -->
 </body>
 </html>
