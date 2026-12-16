@@ -8,6 +8,22 @@
   <meta name="claude:search" content="A one-page marketing website for Ordo\'s retail smart badge. It opens on a full-screen product video with the ordo logo on top, then a large statement line slides in from the right, followed by how it works, features, benefits, an FAQ and a contact form. Dark green and white. A product landing page built with plain HTML, CSS and JavaScript.">
   <!-- Shown in Google results and link previews -->
   <meta name="description" content="Ordo smart badges, worn by store staff, turn every walk down the aisle into live inventory, a store heat map and store status.">
+  <link rel="canonical" href="https://retail.heyordo.com/">
+
+  <!-- Link preview card (LinkedIn, WhatsApp, Slack, iMessage, email, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ordo">
+  <meta property="og:url" content="https://retail.heyordo.com/">
+  <meta property="og:title" content="Ordo for Retail">
+  <meta property="og:description" content="Smart badges worn by store staff turn every walk down the aisle into live inventory, a store heat map and store status.">
+  <meta property="og:image" content="https://retail.heyordo.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A store employee putting on an Ordo smart badge in a grocery aisle">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ordo for Retail">
+  <meta name="twitter:description" content="Smart badges worn by store staff turn every walk down the aisle into live inventory, a store heat map and store status.">
+  <meta name="twitter:image" content="https://retail.heyordo.com/assets/og-image.jpg">
 
   <!-- Fonts (from Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -405,10 +421,12 @@
           <p class="footer-note">Early news, exclusive drops. No spam.</p>
           <form class="footer-form" id="footerForm" novalidate>
             <label class="sr-only" for="footerEmail">Email address</label>
-            <input type="email" id="footerEmail" placeholder="Email address" autocomplete="email" required>
+            <input type="email" id="footerEmail" name="email" placeholder="Email address" autocomplete="email" required>
+            <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></button>
           </form>
           <p class="footer-thanks" id="footerThanks" hidden>Thanks, you're on the list.</p>
+          <p class="footer-thanks" id="footerError" role="alert" hidden>Something went wrong. Please try again, or email founders@heyordo.com.</p>
         </div>
       </div>
       <div class="footer-bottom">
@@ -421,7 +439,7 @@
   </footer>
 
   <!-- Our JavaScript. Loaded last so the page above already exists when it runs. -->
-  <script src="script.js?v=20261217k"></script>
+  <script src="script.js?v=20261216s"></script>
 
   <!-- The 3D badge. Three.js (a 3D library) is loaded from unpkg.com. -->
 </body>
