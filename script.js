@@ -8,47 +8,9 @@ document.documentElement.classList.add("js");
 
 /* ---------- 1. Hero video ---------- */
 const heroVideo = document.getElementById("heroVideo");
-const soundBtn = document.getElementById("soundBtn");
 
-// Sound is ON by default. Browsers block sound until the visitor has
-// interacted with the page, so: try to play with sound; if the browser
-// refuses, play muted and switch sound on at the visitor's first click,
-// tap or key press (unless they turned it off themselves).
-let soundWanted = true;
-
-function showSound() {
-  const on = !heroVideo.muted;
-  soundBtn.classList.toggle("on", on);
-  soundBtn.setAttribute("aria-pressed", on);
-  soundBtn.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
-  soundBtn.querySelector(".sound-label").textContent = on ? "Sound off" : "Sound on";
-}
-
-function setSound(on) {
-  heroVideo.muted = !on;
-  heroVideo.play().catch(function () {
-    // Sound refused: fall back to muted playback so the video still runs
-    heroVideo.muted = true;
-    heroVideo.play().catch(function () {});
-    showSound();
-  });
-  showSound();
-}
-
-function unlockSound(e) {
-  if (soundBtn && soundBtn.contains(e.target)) return; // the button handles itself
-  if (soundWanted && heroVideo.muted) setSound(true);
-  ["pointerdown", "keydown", "touchend"].forEach(function (t) { document.removeEventListener(t, unlockSound, true); });
-}
-
-if (heroVideo && soundBtn) {
-  setSound(true);
-  ["pointerdown", "keydown", "touchend"].forEach(function (t) { document.addEventListener(t, unlockSound, true); });
-  soundBtn.addEventListener("click", function () {
-    soundWanted = heroVideo.muted; // turning it on = wanted, off = not wanted
-    setSound(soundWanted);
-  });
-}
+// The hero video always plays muted, with no sound control.
+if (heroVideo) { heroVideo.muted = true; heroVideo.play().catch(function () {}); }
 
 // If the visitor has turned animations off, do not autoplay
 if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -302,6 +264,7 @@ if (fxRows.length) {
     const r = fxRows[i];
     fxRows.forEach(function (b, j) { b.classList.toggle("on", j === i); b.setAttribute("aria-pressed", j === i); });
     stage.style.setProperty("--bg", r.dataset.bg);
+    document.getElementById("fxBadge").dataset.on = i;   // light up only this spec's spots
     // quick fade so the text swap isn't jarring
     copy.classList.add("swap");
     clearTimeout(swapTimer);

@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Our stylesheet: all the looks live in styles.css -->
-  <link rel="stylesheet" href="styles.css?v=20261217i">
+  <link rel="stylesheet" href="styles.css?v=20261217o">
 </head>
 <body>
   <!-- ============ HEADER: rounded bar that stays at the top ============ -->
@@ -56,13 +56,6 @@
       </video>
       <!-- Dark fade over the video so white text stays readable -->
       <div class="hero-shade"></div>
-
-      <!-- Sound on/off (browsers only autoplay muted video, so sound starts off) -->
-      <button class="sound-btn" id="soundBtn" type="button" aria-label="Turn sound on" aria-pressed="false">
-        <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
-        <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
-        <span class="sound-label">Sound on</span>
-      </button>
 
       <div class="hero-top" aria-hidden="true"></div>
 
@@ -152,7 +145,7 @@
                 <h3 id="fxTitle">Two wide cameras</h3>
                 <p id="fxDesc">One camera faces each side of the aisle, so both shelves are captured in a single walk.</p>
               </div>
-              <div class="fx-badge"><img src="assets/badge.png" alt="The Ordo smart badge"><span class="fx-spot" style="left:65.5%;top:41.9%"></span><span class="fx-spot" style="left:3.5%;top:40.4%"></span><span class="fx-spot" style="left:28.5%;top:43.4%"></span><span class="fx-spot" style="left:25%;top:64%"></span><span class="fx-spot" style="left:29%;top:37%"></span><span class="fx-spot" style="left:94.5%;top:60%"></span></div>
+              <div class="fx-badge" id="fxBadge" data-on="0"><img src="assets/badge.png" alt="The Ordo smart badge"><span class="fx-spot" data-s="0" style="left:65.5%;top:41.9%"></span><span class="fx-spot" data-s="0" style="left:3.5%;top:40.4%"></span><span class="fx-spot" data-s="1" style="left:28.5%;top:43.4%"></span><span class="fx-spot" data-s="1" style="left:29%;top:37%"></span><span class="fx-spot" data-s="3" style="left:94.5%;top:60%"></span></div>
             </div>
             <!-- Right: the six specs, top to bottom -->
             <ol class="fx-list" aria-label="Badge features">
@@ -176,15 +169,15 @@
         <div class="container capture-grid">
           <div class="capture-copy">
             <p class="worn-kicker">What Ordo tells you</p>
-            <h2 class="worn-title">Your whole store,<br>captured as staff walk.</h2>
+            <h2 class="worn-title">Your whole store,<br>captured as staff walks.</h2>
             <p class="worn-lead">Every shift becomes a fresh picture of every shelf. Nobody stops to scan anything.</p>
             <ul class="worn-points">
-              <li>See what&rsquo;s on every shelf, every shift</li>
-              <li>Fix the gaps before your shoppers notice</li>
-              <li>As an owner, see what&rsquo;s in your store sitting at home</li>
-              <li>Keep the ERP system updated</li>
-              <li>Identify theft-prone areas</li>
-              <li>See what your customer actually sees</li>
+              <li>See what&rsquo;s on <b>every shelf, every shift</b></li>
+              <li><b>Fix the gaps</b> before your shoppers notice</li>
+              <li>As an owner, see what&rsquo;s in your store <b>sitting at home</b></li>
+              <li>Keep the <b>ERP system updated</b></li>
+              <li>Identify <b>theft-prone areas</b></li>
+              <li>See what your <b>customer actually sees</b></li>
             </ul>
           </div>
           <div class="capture-frame" id="captureFrame">
@@ -207,7 +200,7 @@
           <p class="privacy-eyebrow reveal slide-left">Privacy</p>
           <h2 class="reveal slide-left">It tracks shelves, not people.</h2>
           <ul class="privacy-list">
-            <li class="reveal slide-left"><strong>Faces blurred on the badge</strong><span>Customer privacy is our priority.<br>Faces are blurred on the badge itself by our local AI model, so the footage never reaches Ordo&rsquo;s servers or any third party&rsquo;s.</span></li>
+            <li class="reveal slide-left"><strong>Faces blurred on the badge</strong><span><b>Customer privacy is our priority.</b><br><br>Faces are blurred on the badge itself by our local AI model, so the footage never reaches Ordo&rsquo;s servers or any third party&rsquo;s.</span></li>
           </ul>
         </div>
       </div>
@@ -353,7 +346,7 @@
           <p class="esl-kicker reveal">Also from Ordo</p>
           <h2 class="reveal">Meet the Ordo ESL.</h2>
           <p class="esl-lead reveal">Electronic shelf labels that keep every price right.<br>Change a price once and every shelf in every store updates, no paper tags, and always matching the till.</p>
-          <a class="btn esl-btn reveal" href="https://cal.com/ishika-ordo/chat-1-1" data-cal target="_blank" rel="noopener">Explore Ordo ESL</a>
+          <a class="btn esl-btn reveal" href="https://cal.com/ishika-ordo/chat-1-1" data-cal target="_blank" rel="noopener">Chat with us about ESL</a>
         </div>
 
         <!-- Interactive 3D model of the Ordo label: drag to turn, pick size / colour / price -->
@@ -397,7 +390,7 @@
           <li><a href="#faq">FAQ</a></li>
         </ul>
         <ul class="footer-links">
-          <li><a href="https://heyordo.com" target="_blank" rel="noopener">About</a></li>
+          <li><a href="#top">About</a></li>
           <li><a href="https://cal.com/ishika-ordo/chat-1-1" data-cal target="_blank" rel="noopener">Talk with us</a></li>
         </ul>
         <div class="footer-side">
@@ -406,6 +399,7 @@
             <a href="https://x.com/heyordo" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg></a>
             <a href="https://www.linkedin.com/company/heyordo/home/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.852 3.37-1.852 3.601 0 4.267 2.37 4.267 5.455v6.288ZM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.063 2.063 0 1 1 2.063 2.065Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z"/></svg></a>
             <a href="mailto:founders@heyordo.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm10 8.5L3.07 6h17.86L12 12.5Zm-1.2 1.4L3 8.4V19h18V8.4l-7.8 5.5a1 1 0 0 1-1.4 0Z"/></svg></a>
+            <a class="footer-pill" href="#solution">Check out the product <span aria-hidden="true">&rarr;</span></a>
           </div>
           <p class="footer-eyebrow">Stay updated</p>
           <p class="footer-note">Early news, exclusive drops. No spam.</p>
@@ -422,16 +416,12 @@
           <div>&copy; <span id="year"></span> Ordo Inc. &nbsp;&middot;&nbsp; Designed with <span class="heart">&hearts;</span> in San Francisco.</div>
           <div class="footer-addr">Ordion Labs Inc &nbsp;&middot;&nbsp; 251 Little Falls Drive, Wilmington, DE 19808, United States</div>
         </div>
-        <div class="footer-legal">
-          <a href="https://heyordo.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
-          <a href="https://heyordo.com/terms" target="_blank" rel="noopener">Terms of Service</a>
-        </div>
       </div>
     </div>
   </footer>
 
   <!-- Our JavaScript. Loaded last so the page above already exists when it runs. -->
-  <script src="script.js?v=20261217h"></script>
+  <script src="script.js?v=20261217k"></script>
 
   <!-- The 3D badge. Three.js (a 3D library) is loaded from unpkg.com. -->
 </body>

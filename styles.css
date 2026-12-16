@@ -475,7 +475,7 @@ html { scroll-padding-top: 96px; }
 .fx-num { font-size: 0.9rem; opacity: 0.75; }
 .fx-copy h3 { margin: 10px 0 14px; font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1.1; color: #fff; }
 .fx-copy p { margin: 0; font-size: 1.08rem; font-weight: 300; line-height: 1.5; color: rgba(255,255,255,0.85); }
-.fx-badge { position: absolute; right: 8%; bottom: -16%; height: 100%; aspect-ratio: 397 / 1014; transform: rotate(-10deg); transform-origin: 50% 0; }
+.fx-badge { position: absolute; right: 15%; bottom: -16%; height: 100%; aspect-ratio: 397 / 1014; transform: rotate(-10deg); transform-origin: 50% 0; }
 .fx-badge img { width: 100%; height: 100%; display: block; filter: drop-shadow(0 30px 40px rgba(0,0,0,0.45)); }
 .fx-spot { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 2px solid #2f8a70;
   box-shadow: 0 0 16px 5px rgba(40,175,125,0.95), 0 0 36px 12px rgba(40,175,125,0.55), inset 0 0 12px rgba(40,175,125,0.8);
@@ -504,7 +504,7 @@ html { scroll-padding-top: 96px; }
   .fx-copy { width: 54%; left: 22px; top: 22px; }
   .fx-copy h3 { font-size: 1.45rem; }
   .fx-copy p { font-size: 0.95rem; }
-  .fx-badge { right: 4%; bottom: -24%; height: 100%; }
+  .fx-badge { right: 10%; bottom: -20%; height: 88%; }
   .fx-spot { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
   .fx-row { padding: 14px 4px; font-size: 1.05rem; }
 }
@@ -890,8 +890,7 @@ details p { margin: 12px 0 0; color: var(--muted); }
 .privacy-eyebrow { margin: 0 0 22px; font: 600 clamp(1.15rem, 2vw, 1.5rem) ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.85); }
 .privacy h2 { margin: 0 0 40px; font-size: clamp(2.2rem, 4.4vw, 3.4rem); line-height: 1.05; color: #fff; }
 .privacy-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
-.privacy-list li { position: relative; padding-left: 30px; }
-.privacy-list li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+.privacy-list li { position: relative; }
 .privacy-list strong { display: block; font: 600 1.3rem var(--font-head); margin-bottom: 4px; }
 .privacy-list span { color: rgba(255,255,255,0.78); font-size: 1.05rem; line-height: 1.5; }
 .js .reveal.slide-left { opacity: 0; transform: translateX(-120px); transition: opacity 0.8s ease-out, transform 1s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -909,23 +908,6 @@ details p { margin: 12px 0 0; color: var(--muted); }
   .privacy-shade { background: linear-gradient(180deg, rgba(10,12,12,0.9) 0%, rgba(10,12,12,0.82) 70%, rgba(10,12,12,0.7) 100%); }
   .privacy-list span { color: rgba(255,255,255,0.88); }
 }
-
-/* ---------- Hero sound button (bottom-right of the video) ---------- */
-.sound-btn {
-  position: absolute; z-index: 2; right: clamp(16px, 3vw, 40px); bottom: clamp(20px, 5vh, 48px);
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 10px 16px 10px 12px; border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.45); background: rgba(10,19,23,0.35);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  color: #fff; font: 500 0.9rem var(--font-body); cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
-}
-.sound-btn:hover { background: rgba(255,255,255,0.14); border-color: #fff; }
-.sound-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.sound-btn .ico-on { display: none; }
-.sound-btn.on .ico-on { display: block; }
-.sound-btn.on .ico-off { display: none; }
-@media (max-width: 560px) { .sound-btn { padding: 10px; } .sound-label { display: none; } }
 
 /* ---------- $600,000 band above the ROI calculator ---------- */
 .loss {
@@ -1120,3 +1102,22 @@ h1, h2 { text-wrap: balance; }
   .chart p { font-size: 0.82rem; }
   .pie { width: 60px; height: 60px; margin-top: -30px; }
 }
+
+.privacy-list span b { color: #fff; font-weight: 600; }
+.worn-points b { font-weight: 600; color: #fff; }
+
+/* Product lights: only the selected spec's spots show */
+.fx-spot { display: none; }
+.fx-badge[data-on="0"] .fx-spot[data-s="0"],
+.fx-badge[data-on="1"] .fx-spot[data-s="1"],
+.fx-badge[data-on="2"] .fx-spot[data-s="2"],
+.fx-badge[data-on="3"] .fx-spot[data-s="3"],
+.fx-badge[data-on="4"] .fx-spot[data-s="4"],
+.fx-badge[data-on="5"] .fx-spot[data-s="5"] { display: block; }
+
+/* Footer: small "Check out the product" pill after the social icons */
+.footer-social { flex-wrap: wrap; }
+.footer-social a.footer-pill { width: auto; height: 36px; padding: 0 16px; gap: 6px; border-radius: 999px;
+  font: 500 13px/1 "Instrument Sans", system-ui, sans-serif; white-space: nowrap; text-decoration: none; }
+.footer-social a.footer-pill span { transition: transform .2s; }
+.footer-social a.footer-pill:hover span { transform: translateX(3px); }
