@@ -1121,3 +1121,5 @@ h1, h2 { text-wrap: balance; }
   font: 500 13px/1 "Instrument Sans", system-ui, sans-serif; white-space: nowrap; text-decoration: none; }
 .footer-social a.footer-pill span { transition: transform .2s; }
 .footer-social a.footer-pill:hover span { transform: translateX(3px); }
+.footer-social a.footer-pill { background: #fff; border-color: #fff; color: var(--ink); font-weight: 600; }
+.footer-social a.footer-pill:hover { background: var(--tint); border-color: var(--tint); color: var(--ink); }
