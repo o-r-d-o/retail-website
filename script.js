@@ -588,14 +588,44 @@ if (form) form.addEventListener("submit", function (event) {
     "Thanks, " + name + ". This form is not connected yet, so nothing was sent.";
 });
 
-/* ---------- 3b. Footer "Stay updated" (front end only, not connected yet) ---------- */
+/* ---------- 3b. Footer "Stay updated": signups are saved in Supabase ---------- */
+// Each email is saved as a row in the `retail_signups` table of the
+// "ordo-waitlist" Supabase project (Table Editor -> retail_signups).
+// The key below is Supabase's *publishable* key: it is meant to be public.
+// The table only lets the website ADD rows; nobody can read them with this key.
+const SUPABASE_URL = "https://mynmpjnecxseeaqkurjy.supabase.co";
+const SUPABASE_KEY = "sb_publishable_fmyoAwIorXnJecCt9Aam4Q_9RVfnGq7";
 const footerForm = document.getElementById("footerForm");
 if (footerForm) footerForm.addEventListener("submit", function (e) {
   e.preventDefault();
   const email = document.getElementById("footerEmail");
+  const button = footerForm.querySelector("button");
+  const error = document.getElementById("footerError");
+  const done = function () {
+    footerForm.hidden = true;
+    error.hidden = true;
+    document.getElementById("footerThanks").hidden = false;
+  };
   if (!email.checkValidity()) { email.reportValidity(); return; }
-  footerForm.hidden = true;
-  document.getElementById("footerThanks").hidden = false;
+  if (footerForm.elements._honey.value) { done(); return; }   // a bot filled the hidden field
+  button.disabled = true;
+  error.hidden = true;
+  fetch(SUPABASE_URL + "/rest/v1/retail_signups", {
+    method: "POST",
+    headers: {
+      "apikey": SUPABASE_KEY,
+      "Content-Type": "application/json",
+      "Prefer": "return=minimal"
+    },
+    body: JSON.stringify({ email: email.value.trim(), source: "retail.heyordo.com footer" })
+  })
+    .then(function (r) {
+      // 201 = saved, 409 = this email already signed up (still a success for the visitor)
+      if (r.status === 201 || r.status === 409) done();
+      else throw new Error("HTTP " + r.status);
+    })
+    .catch(function () { error.hidden = false; })
+    .finally(function () { button.disabled = false; });
 });
 
 /* ---------- 4. Current year in the footer ---------- */
